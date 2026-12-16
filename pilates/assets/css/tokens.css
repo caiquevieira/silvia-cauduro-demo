@@ -38,10 +38,7 @@
   --whatsapp: #1E7F46;
   --shadow-soft: 0 12px 32px rgba(46, 70, 58, 0.10);
 }
-/* Verde oficial do WhatsApp nos botões: pedido do operador em 16/12/2026. Texto sempre em --ink (branco não passa no contraste). */
 :root {
-  --whatsapp-oficial: #25D366;
-  --whatsapp-oficial-hover: #1FBF5B;
   --font-display: "EB Garamond", Georgia, serif;
   --font-sans: "Jost", system-ui, -apple-system, sans-serif;
   --space-1: 8px;
