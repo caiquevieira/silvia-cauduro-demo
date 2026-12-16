@@ -153,3 +153,38 @@ function iniciarGaleria() {
 iniciarConsentimento();
 iniciarTracking();
 iniciarGaleria();
+
+/* Tratamentos selecionáveis: um botão só, com a mensagem montada a partir do que foi marcado.
+   Sem JS o botão continua abrindo o WhatsApp com a mensagem-padrão do HTML. */
+function iniciarSelecao() {
+  const area = document.querySelector('[data-selecao]');
+  if (!area) return;
+  const caixas = [...area.querySelectorAll('[data-servico]')];
+  const texto = area.querySelector('[data-selecao-texto]');
+  const link = area.querySelector('[data-selecao-link]');
+  const textoPadrao = texto.textContent;
+  const hrefPadrao = link.href;
+  const lista = new Intl.ListFormat('pt-BR');
+
+  const atualizar = () => {
+    const nomes = caixas.filter((c) => c.checked).map((c) => c.dataset.servico);
+    if (!nomes.length) {
+      texto.textContent = textoPadrao;
+      link.href = hrefPadrao;
+      return;
+    }
+    texto.textContent = `${nomes.length === 1 ? '1 escolhido' : `${nomes.length} escolhidos`}: ${lista.format(nomes)}`;
+    const msg = `Olá! Vim pelo site da Clínica e tenho interesse em: ${lista.format(nomes)}. Gostaria de agendar uma avaliação.`;
+    link.href = `${hrefPadrao.split('?')[0]}?text=${encodeURIComponent(msg)}`;
+  };
+
+  area.addEventListener('change', atualizar);
+  window.addEventListener('pageshow', atualizar); // o navegador pode restaurar as marcações ao voltar
+
+  // A barra já tem o WhatsApp: o botão flutuante some enquanto ela está na tela
+  new IntersectionObserver(([e]) => document.body.classList.toggle('barra-visivel', e.isIntersecting)).observe(
+    area.querySelector('.barra-selecao')
+  );
+}
+
+iniciarSelecao();
