@@ -154,7 +154,7 @@ iniciarConsentimento();
 iniciarTracking();
 iniciarGaleria();
 
-/* Tratamentos selecionáveis: um botão só, com a mensagem montada a partir do que foi marcado.
+/* Itens selecionáveis: um botão só, com a mensagem montada a partir do que foi marcado.
    Sem JS o botão continua abrindo o WhatsApp com a mensagem-padrão do HTML. */
 function iniciarSelecao() {
   const area = document.querySelector('[data-selecao]');
@@ -173,8 +173,8 @@ function iniciarSelecao() {
       link.href = hrefPadrao;
       return;
     }
-    texto.textContent = `${nomes.length === 1 ? '1 escolhido' : `${nomes.length} escolhidos`}: ${lista.format(nomes)}`;
-    const msg = `Olá! Vim pelo site da Clínica e tenho interesse em: ${lista.format(nomes)}. Gostaria de agendar uma avaliação.`;
+    texto.textContent = `Você marcou: ${lista.format(nomes)}`;
+    const msg = area.dataset.msg.replace('{}', lista.format(nomes));
     link.href = `${hrefPadrao.split('?')[0]}?text=${encodeURIComponent(msg)}`;
   };
 
